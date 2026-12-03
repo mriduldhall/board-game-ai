@@ -1,0 +1,21 @@
+\section{Objectives}
+The two primary objectives of this project are to extend the existing framework to support Connect Four, DQN and PPO and then use the existing and new environments and agents to investigate generate-and-verify decision making. These have been split into smaller objectives to make it easier to achieve these objectives and track progress as the project progressives. A list of extension objectives have also been identified that can be worked on once the critical objects have been achieved. 
+
+\subsection{Essential Objectives}
+\begin{enumerate}
+    \item Review relevant existing research on existing approaches for game-playing AI on board games such as tic-tac-toe, Connect Four, chess, Go using DQN, PPO and LLM-driven game-playing, as well as existing approaches to Azul.
+    \item Implement Connect Four within the existing framework while adapting and testing compatibility with existing Minimax, MCTS and Tabular Q-Learning agents.
+    \item Implement DQN and PPO agents, ensuring compatibility with tic-tac-toe, Connect Four and Azul.
+    \item Integrate LLM agent support to allow customisable LLM agents to propose moves when provided with a game board and relevant game information.
+    \item Implement generate-and-verify support so that generators can propose game moves, while verifiers can reject illegal moves and pick an ideal move from the proposed moves.
+    \item Run experiments comparing standalone agents with generator-verifier combinations, including an LLM generator combined with a MCTS verifier. 
+    \item Analyse the results from experiments and provide a clean overview of the results in a report alongside any interesting findings.
+\end{enumerate}
+
+\subsection{Extension Objectives}
+\begin{enumerate}
+    \item Evaluate additional move verifiers including Minimax, heuristics, DQN and PPO estimates, and compare their playing strengths and computational cost against the MCTS verifier.
+    \item Investigate hybrid approaches such as using an LLM to guide MCTS or combining MCTS with reinforcement learning in an AlphaGo Zero inspired approach.
+    \item Investigate transfer learning by reusing a generator trained on one game to propose moves for another.
+    \item Implement additional board game environments and investigate compatibility with agents.
+\end{enumerate}
