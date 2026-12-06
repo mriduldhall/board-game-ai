@@ -4,11 +4,14 @@ from runner import Runner
 
 from environments.azul.game import Game as AzulGame
 from environments.tic_tac_toe.game import Game as TicTacToeGame
+from environments.connect_four .game import Game as ConnectFourGame
 
 from interfaces.azul_console import AzulInputHandler
 from interfaces.tic_tac_toe_console import TicTacToeInputHandler
+from interfaces.connect_four_console import ConnectFourInputHandler
 
 from heuristics.azul_net_expected import AzulNetExpectedHeuristic
+from heuristics.connect_four_potential import ConnectFourPotentialHeuristic
 
 from agents.human import HumanAgent
 from agents.random import RandomAgent
@@ -48,16 +51,9 @@ if __name__ == '__main__':
     player_two_seed = 456
 
     # game = TicTacToeGame()
-    game = AzulGame(rng=Random(game_seed))
-    player_one_agent = TabqlAgent(
-        game,
-        filename="q_table.json",
-        state_encoder=AzulStateEncoder(),
-        action_mapping=AzulActionMapping(),
-        # rng=Random(player_one_seed),
-    )
-    player_two_agent = RandomAgent(
-        game,
-    )
+    game = ConnectFourGame()
+    # game = AzulGame(rng=Random(game_seed))
+    player_one_agent = HumanAgent(input_handler=ConnectFourInputHandler(game))
+    player_two_agent = MinimaxAlphaBetaAgent(game, heuristic=ConnectFourPotentialHeuristic(), max_depth=7)
     runner = Runner(game, player_one_agent, player_two_agent)
     runner.run_game()
