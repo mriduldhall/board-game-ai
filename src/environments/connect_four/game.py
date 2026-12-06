@@ -1,4 +1,5 @@
 from enum import Enum
+from interfaces.connect_four_renderer import ConnectFourRenderer
 
 class Marker(Enum):
     X = 'X'
@@ -15,6 +16,7 @@ class Game:
         self.player_two = Marker.O
         self.current_player = self.player_one
         self.board = [[Marker.EMPTY] * 7 for _ in range(6)]  # 6 rows, 7 columns
+        self.renderer = ConnectFourRenderer()
 
     @staticmethod
     def chance_node_required():
@@ -137,7 +139,7 @@ class Game:
         return cloned_game
 
     def display_game(self):
-        return "1 2 3 4 5 6 7\n" + '\n'.join(['|'.join([marker.value for marker in row]) for row in self.board])
+        return self.renderer.render(self.board)
 
     @staticmethod
     def get_config():

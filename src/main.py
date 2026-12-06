@@ -54,7 +54,7 @@ if __name__ == '__main__':
     # game = TicTacToeGame()
     game = ConnectFourGame()
     # game = AzulGame(rng=Random(game_seed))
-    player_one_agent = HumanAgent(input_handler=ConnectFourInputHandler(game))
+    player_one_agent = MonteCarloTreeSearchHeuristicExpansionAgent(game, simulations=10000)
     player_two_agent = MinimaxAlphaBetaOrderingAgent(game, heuristic=ConnectFourPotentialHeuristic(), max_depth=7, ordering_policy=ColumnsPolicy())
     runner = Runner(game, player_one_agent, player_two_agent)
     runner.run_game()
