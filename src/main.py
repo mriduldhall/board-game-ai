@@ -25,6 +25,7 @@ from agents.minimax.policies.chance.sample_refills import SampleRefillsPolicy
 from agents.minimax.policies.chance.round_termination import RoundTerminationPolicy
 from agents.minimax.policies.ordering.point_based import PointBasedPolicy
 from agents.minimax.policies.ordering.net_score_gain import NetScoreGainPolicy
+from agents.minimax.policies.ordering.connect_four_columns import ColumnsPolicy
 
 from agents.mcts.mcts import MonteCarloTreeSearchAgent
 from agents.mcts.mcts_reuse import MonteCarloTreeSearchReuseAgent
@@ -54,6 +55,6 @@ if __name__ == '__main__':
     game = ConnectFourGame()
     # game = AzulGame(rng=Random(game_seed))
     player_one_agent = HumanAgent(input_handler=ConnectFourInputHandler(game))
-    player_two_agent = MinimaxAlphaBetaAgent(game, heuristic=ConnectFourPotentialHeuristic(), max_depth=7)
+    player_two_agent = MinimaxAlphaBetaOrderingAgent(game, heuristic=ConnectFourPotentialHeuristic(), max_depth=7, ordering_policy=ColumnsPolicy())
     runner = Runner(game, player_one_agent, player_two_agent)
     runner.run_game()
