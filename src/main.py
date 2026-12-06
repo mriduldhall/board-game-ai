@@ -44,7 +44,9 @@ from agents.rl.tabql.agent import TabqlAgent
 from agents.rl.tabql.state_encoders.azul import AzulStateEncoder
 from agents.rl.tabql.action_mapping.azul import AzulActionMapping
 from agents.rl.tabql.state_encoders.tic_tac_toe import TicTacToeStateEncoder
+from agents.rl.tabql.state_encoders.connect_four import ConnectFourStateEncoder
 from agents.rl.tabql.action_mapping.tic_tac_toe import TicTacToeActionMapping
+from agents.rl.tabql.action_mapping.connect_four import ConnectFourActionMapping
 
 if __name__ == '__main__':
     game_seed = 42
@@ -54,7 +56,8 @@ if __name__ == '__main__':
     # game = TicTacToeGame()
     game = ConnectFourGame()
     # game = AzulGame(rng=Random(game_seed))
-    player_one_agent = MonteCarloTreeSearchHeuristicExpansionAgent(game, simulations=10000)
-    player_two_agent = MinimaxAlphaBetaOrderingAgent(game, heuristic=ConnectFourPotentialHeuristic(), max_depth=7, ordering_policy=ColumnsPolicy())
+    player_one_agent = TabqlAgent(game, "q_table.json", state_encoder=ConnectFourStateEncoder(), action_mapping=ConnectFourActionMapping())
+    player_two_agent = RandomAgent(game)
+    # player_two_agent = MinimaxAlphaBetaOrderingAgent(game, heuristic=ConnectFourPotentialHeuristic(), max_depth=7, ordering_policy=ColumnsPolicy())
     runner = Runner(game, player_one_agent, player_two_agent)
     runner.run_game()
