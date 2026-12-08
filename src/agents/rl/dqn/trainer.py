@@ -1,5 +1,6 @@
 from random import choice
 from copy import deepcopy
+from torch import optim
 
 from agents.rl.dqn.replay import ReplayBuffer
 from agents.rl.dqn.transition import Transition
@@ -14,6 +15,7 @@ class DQNTrainer:
         self.target_network = deepcopy(network)
         self.target_network.requires_grad_(False)
         self.target_network.eval()
+        self.optimiser = optim.Adam(self.online_network.parameters(), lr=0.001)
 
     def collect_episode(self):
         game = self.game_constructor()
