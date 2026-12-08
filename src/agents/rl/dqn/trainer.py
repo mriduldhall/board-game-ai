@@ -1,13 +1,19 @@
 from random import choice
+from copy import deepcopy
+
 from agents.rl.dqn.replay import ReplayBuffer
 from agents.rl.dqn.transition import Transition
 from agents.rl.policies.rewards.outcome import OutcomeReward
 
 class DQNTrainer:
-    def __init__(self, game_constructor, state_encoder):
+    def __init__(self, game_constructor, state_encoder, network):
         self.game_constructor = game_constructor
         self.state_encoder = state_encoder
         self.replay_buffer = ReplayBuffer(1000)
+        self.online_network = network
+        self.target_network = deepcopy(network)
+        self.target_network.requires_grad_(False)
+        self.target_network.eval()
 
     def collect_episode(self):
         game = self.game_constructor()
