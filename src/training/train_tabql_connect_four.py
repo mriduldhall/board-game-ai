@@ -5,7 +5,7 @@ from agents.rl.tabql.q_table import QTable
 from agents.rl.tabql.state_encoders.connect_four import ConnectFourStateEncoder
 from agents.rl.tabql.policies.action_selection.epsilon_greedy import EpsilonGreedyActionSelection
 from agents.rl.tabql.action_mapping.connect_four import ConnectFourActionMapping
-from agents.rl.tabql.policies.rewards.outcome import OutcomeReward
+from agents.rl.policies.rewards.outcome import OutcomeReward
 from agents.rl.tabql.config import TabQLConfig
 
 class Trainer:

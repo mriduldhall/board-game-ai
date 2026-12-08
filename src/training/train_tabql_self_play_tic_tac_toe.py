@@ -6,7 +6,7 @@ from agents.rl.tabql.state_encoders.tic_tac_toe import TicTacToeStateEncoder
 from agents.rl.tabql.action_mapping.tic_tac_toe import TicTacToeActionMapping
 from agents.rl.tabql.policies.action_selection.epsilon_greedy import EpsilonGreedyActionSelection
 from agents.rl.tabql.policies.action_selection.softmax import SoftmaxActionSelection
-from agents.rl.tabql.policies.rewards.outcome import OutcomeReward
+from agents.rl.policies.rewards.outcome import OutcomeReward
 from agents.rl.tabql.config import TabQLConfig
 
 class Trainer:
