@@ -1,2 +1,11 @@
 \section{Background Research}
 This section discusses the sources from the literature review that most influenced the project’s choice of baseline agents and its approach to reinforcement learning, move generation and verification.
+
+\subsection{Baseline Agents}
+The three baseline agents inherited from the URSS framework are Minimax, Monte Carlo Tree Search (MCTS) and Tabular Q-Learning (TabQL). Minimax forms the game tree by searching all possible moves repeatedly and evaluates each position assuming the opponent chooses the strongest response\cite{minimax}. Depth-limited variants use a heuristic to estimate the value of positions at the search limit. Alpha–beta pruning skips branches that cannot affect the decision, and move ordering can help the search prune earlier\cite{urssreport}. \\
+
+MCTS builds a search tree by repeatedly simulating games from the current position and using the outcomes to guide subsequent searches\cite{mcts}. The inherited variants include guided rollout policies, tree reuse between turns, progressive widening to limit how quickly new branches are added, and heuristic expansion to consider promising moves earlier\cite{urssreport}. Both Minimax and MCTS have chance policies for Azul’s random factory refills. \\
+
+TabQL stores estimates of expected future reward for state–action pairs in a Q-table\cite{tabql}. Training updates these estimates through self-play or games against a fixed opponent. The available training policies include epsilon-greedy and softmax, which allow the agent to explore different moves. Once trained, the playing agent loads the saved table and selects a legal move with the highest estimated value\cite{urssreport}. \\
+
+Minimax and MCTS provide established search baselines that allow for comparisons against learning based methods. TabQL provides a simple learning baseline for learning based agents. The more advanced DQN uses a neural network to estimate the state–action values that TabQL stores in a table. Azul’s longer games and wider range of legal moves are the reasons behind the listed variants in order to control the cost of search, while its random factory refills led to the use of chance policies.
