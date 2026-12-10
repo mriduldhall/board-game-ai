@@ -22,3 +22,39 @@ The chosen PyTorch network has a $ (9 \rightarrow 64 \rightarrow 64 \rightarrow 
 During training, the online network predicts the Q-value of the action taken in each sampled transition. If the move ended the game, the target is the observed reward. Otherwise, the target network estimates the value of the opponent’s best legal reply. The discounted value of that reply is subtracted from the immediate reward because the next board is encoded from the opponent’s perspective. The trainer uses Adam to update the online network based on the difference between its predictions and these targets. It copies the online weights to the target network every 25 updates, keeping the target network fixed between copies. A separate target network is used in order to provide a steady target of Q-values for loss calculation. \\
 
 At the end of training, the trainer saves the online network’s weights. The playing agent loads those weights, encodes the current board and chooses the legal move with the highest predicted Q-value. If multiple legal moves share the highest value, the agent chooses randomly among them.
+
+\subsection{Initial Results}
+The graph below displays the win percentage of the TabQL agent against the random agent on Connect Four as the number of training episodes are increased. The TabQL agent struggles to beat the random agent consistently. When put up against a human, it fails to identify and block simple traps such as a vertical four in a column. This reflects the results obtained with Azul when trained using TabQL and is likely due to the larger state space offered by Connect Four when compared to tic-tac-toe, causing the agent to not be able to visit sufficient board stated during training.\cite{urssreport}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{reports/progress-report/images/tabql_connect_four.png}
+    \caption{Win percentage measured against random opponent in Connect Four.}
+    \label{fig:minimax-chance-policy}
+\end{figure}
+
+A tournament style full results table for Connect Four is displayed below. As expected, both Minimax and MCTS are able to consistently beat TabQL. However, unlike results from the URSS report \cite{urssreport}, Minimax is able to beat MCTS more often than MCTS beats Minimax. One possible reason for this could be the absence of rollout and heuristic policies for the MCTS agent for Connect Four, but requires further investigation and will be considered for the final report.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lrrrr}
+        \hline
+        Pairing & Games & A wins & Draws & B wins \\
+        \hline
+        Minimax vs MCTS  & 20 & 12 & 0 & 8 \\
+        Minimax vs TabQL & 20 & 20 & 0 & 0 \\
+        MCTS vs TabQL    & 20 & 20 & 0 & 0 \\
+        \hline
+    \end{tabular}
+    \caption{Connect Four head-to-head results.}
+    \label{tab:connectfour-results}
+\end{table}
+
+The graph below displays the win percentage of the DQN agent against the random agent on tic-tac-toe. The win percentage increases drastically at the start and gradually plateaus as the number of training episodes increase. At 5000 training episodes, it achieves approximately a win percentage of 97.5\% against the random agent. Note that the win percentage cannot be 100\% since it is possible for the random agent to play ideally and draw a game. More importantly, at 5000 episodes, the DQN agent is able to consistently draw against Minimax and MCTS agents which is a sign that it has learnt ideal play. A similar analysis will be performed for both Connect Four and Azul once the DQN agent has been generalised.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{reports/progress-report/images/dqn_tic_tac_toe.png}
+    \caption{Win percentage measured against random opponent in Tic Tac Toe.}
+    \label{fig:minimax-chance-policy}
+\end{figure}
