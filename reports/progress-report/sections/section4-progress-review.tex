@@ -22,3 +22,15 @@ A preliminary tic-tac-toe agent was implemented. Generalisation and support for 
 \end{table}
 
 I prioritised the literature review while reorganising the framework, which left most of the planned automated testing incomplete. The project management group presentation also required extra time in Weeks 9 and 10, reducing the time available for DQN development. I plan to use the scheduled winter break buffer to extend DQN to Connect Four and Azul and complete the outstanding automated tests, with the aim of keeping the Term 2 milestones on schedule.
+
+\subsection{Remaining Work and Changes}
+The remaining work follows essential objectives 3-7 of the Project Specification:
+\begin{itemize}
+    \item Generalise the tic-tac-toe DQN implementation and adapt it to Connect Four and Azul. Implement PPO for all three games.
+    \item Integrate configurable LLM move generators that propose moves from the current board state and relevant game information.
+    \item Implement generate-and-verify support so that generators can suggest game moves and verifiers reject illegal moves and select from the remaining moves.
+    \item Test the environments and agents through automated testing, before comparing standalone agents with generator–verifier combinations, including an LLM generator paired with an MCTS verifier.
+    \item Analyse and report how the approaches compare in playing strength and computational cost, using match outcomes, tournaments, game scores, move legality and decision times.
+\end{itemize}
+
+The original timetable scheduled PPO development for Weeks 1 and 2 of Term 2. To free up time later in the term, I plan to begin part of the PPO implementation during the Christmas break, alongside the remaining DQN work and automated testing carried forward from Term 1. I expect this workload to be manageable because the rest of the PPO implementation will still take place in Term 2. This change is being made due to the initial results taking significantly longer than expected for the progress report. The extra time available will allow for some buffer time in order to run larger tournaments and extra training time for the final agents.
