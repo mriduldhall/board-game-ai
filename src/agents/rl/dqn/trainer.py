@@ -1,6 +1,6 @@
 from random import choice
 from copy import deepcopy
-from torch import optim
+from torch import optim, tensor, float32, long, nn
 
 from agents.rl.dqn.replay import ReplayBuffer
 from agents.rl.dqn.transition import Transition
@@ -35,3 +35,34 @@ class DQNTrainer:
 
             transition = Transition(state, action, reward, next_state, game_completed, next_legal_actions)
             self.replay_buffer.save_transition(transition)
+
+    def optimise_batch(self):
+        if len(self.replay_buffer) < 32:
+            return
+
+        batch = self.replay_buffer.sample(32)
+        states = tensor([t.state for t in batch], dtype=float32)
+        actions = tensor([t.action for t in batch], dtype=long)
+
+        q_values = self.online_network(states)
+        predictions = q_values.gather(1, actions.unsqueeze(1)).squeeze(1)
+
+        targets = []
+        for transition in batch:
+            if transition.game_completed:
+                targets.append(transition.reward)
+            else:
+                next_state_tensor = tensor(transition.next_state, dtype=float32).unsqueeze(0)
+                next_q_values = self.target_network(next_state_tensor)
+                next_q_values = next_q_values[0, list(transition.next_legal_actions)]
+                next_best_q_value = next_q_values.max().item()
+                target = transition.reward - 0.9 * next_best_q_value
+                targets.append(target)
+
+        targets = tensor(targets, dtype=float32)
+
+        loss = nn.functional.smooth_l1_loss(predictions, targets)
+
+        self.optimiser.zero_grad()
+        loss.backward()
+        self.optimiser.step()
