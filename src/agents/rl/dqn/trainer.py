@@ -1,6 +1,6 @@
 from random import choice
 from copy import deepcopy
-from torch import optim, tensor, float32, long, nn
+from torch import optim, tensor, float32, long, nn, save
 
 from agents.rl.dqn.replay import ReplayBuffer
 from agents.rl.dqn.transition import Transition
@@ -76,3 +76,5 @@ class DQNTrainer:
     def run_training(self, num_episodes):
         for episode in range(num_episodes):
             self.collect_episode()
+
+        save(self.online_network.state_dict(), "tic_tac_toe_dqn.pt")
