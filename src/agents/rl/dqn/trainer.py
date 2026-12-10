@@ -16,6 +16,7 @@ class DQNTrainer:
         self.target_network.requires_grad_(False)
         self.target_network.eval()
         self.optimiser = optim.Adam(self.online_network.parameters(), lr=0.001)
+        self.optimise_counter = 0
 
     def collect_episode(self):
         game = self.game_constructor()
@@ -35,6 +36,7 @@ class DQNTrainer:
 
             transition = Transition(state, action, reward, next_state, game_completed, next_legal_actions)
             self.replay_buffer.save_transition(transition)
+            self.optimise_batch()
 
     def optimise_batch(self):
         if len(self.replay_buffer) < 32:
@@ -66,3 +68,11 @@ class DQNTrainer:
         self.optimiser.zero_grad()
         loss.backward()
         self.optimiser.step()
+
+        self.optimise_counter += 1
+        if self.optimise_counter % 25 == 0:
+            self.target_network.load_state_dict(self.online_network.state_dict())
+
+    def run_training(self, num_episodes):
+        for episode in range(num_episodes):
+            self.collect_episode()
